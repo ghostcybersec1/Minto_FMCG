@@ -1,0 +1,652 @@
+{
+  "generated_at_utc": "2026-12-22T13:34:00.970107+00:00",
+  "stage": "discovery; diagnostic findings are not model release approval",
+  "sources": {
+    "supermarket": {
+      "status": "audited",
+      "provenance": "synthetic",
+      "license": "CC0 1.0 (publisher metadata and description)",
+      "source_url": "https://www.kaggle.com/datasets/sarahbrookly/supermarket-inventory-and-demand-synthetic",
+      "manifest_sha256": "7fe713381717862c61b34980c59f05e17d143538b5073da484a3b96a76300e93",
+      "downloaded_bytes": 37706035,
+      "rows": 100000,
+      "columns": 34,
+      "schema": [
+        {
+          "name": "Product_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Product_Name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Is_Perishable",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Expiry_Applicable",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Base_Price_USD",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Cost_Price_USD",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Standard_Shelf_Life_Days",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Store_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Day_Of_Week",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Is_Weekend",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Is_Holiday",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Promotion_Active",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Opening_Inventory_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Batch_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Days_To_Expiry",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Expiration_Risk_Score",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Baseline_Demand_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Actual_Sales_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Out_Of_Stock_Flag",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Units_Wasted",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Waste_Financial_Loss_USD",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Applied_Discount_Percent",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Received_Inventory_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Closing_Inventory_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Active_Batch_Count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Near_Expiry_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Expiring_Today_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Reorder_Quantity_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Delivery_Lead_Time_Days",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Effective_Demand_Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Sales_Revenue_USD",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Record_ID",
+          "type": "VARCHAR"
+        }
+      ],
+      "null_counts": {
+        "Product_ID": 0,
+        "Product_Name": 0,
+        "Category": 0,
+        "Is_Perishable": 0,
+        "Expiry_Applicable": 0,
+        "Base_Price_USD": 0,
+        "Cost_Price_USD": 0,
+        "Standard_Shelf_Life_Days": 14000,
+        "Date": 0,
+        "Store_ID": 0,
+        "Day_Of_Week": 0,
+        "Is_Weekend": 0,
+        "Is_Holiday": 0,
+        "Promotion_Active": 0,
+        "Opening_Inventory_Units": 0,
+        "Batch_ID": 0,
+        "Days_To_Expiry": 14000,
+        "Expiration_Risk_Score": 0,
+        "Baseline_Demand_Units": 0,
+        "Actual_Sales_Units": 0,
+        "Out_Of_Stock_Flag": 0,
+        "Units_Wasted": 0,
+        "Waste_Financial_Loss_USD": 0,
+        "Applied_Discount_Percent": 0,
+        "Received_Inventory_Units": 0,
+        "Closing_Inventory_Units": 0,
+        "Active_Batch_Count": 0,
+        "Near_Expiry_Units": 0,
+        "Expiring_Today_Units": 0,
+        "Reorder_Quantity_Units": 0,
+        "Delivery_Lead_Time_Days": 0,
+        "Effective_Demand_Units": 0,
+        "Sales_Revenue_USD": 0,
+        "Record_ID": 0
+      },
+      "scope": "all columns; no model fitting",
+      "normalization_diagnostics": {
+        "slash_formatted_dates": 200,
+        "raw_date_strings": 382,
+        "raw_category_labels": 26,
+        "unparseable_dates": 0,
+        "raw_lexical_sort_continuity_failures": 372,
+        "changed_date_vs_reference": 200,
+        "changed_category_vs_reference": 200
+      },
+      "coverage": {
+        "first_date": "2025-01-01",
+        "last_date": "2025-09-07",
+        "days": 250,
+        "stores": 4,
+        "products": 100,
+        "categories": 13,
+        "series": 400
+      },
+      "checks": {
+        "null_keys": 0,
+        "null_required_values": 0,
+        "closing_balance": 0,
+        "sales_exceed_available": 0,
+        "sales_vs_simulated_demand": 0,
+        "stockout_flag": 0,
+        "negative_stock_sales_waste": 0,
+        "revenue_identity": 0,
+        "waste_cost_identity": 0,
+        "lead_time_bounds": 0,
+        "unexpected_expiry_null": 0,
+        "untracked_expiry_waste": 0,
+        "duplicate_daily_keys": 0,
+        "opening_continuity": 0
+      },
+      "series_coverage": {
+        "min_days": 250,
+        "max_days": 250
+      },
+      "alternate_file_difference_rows_after_normalization": 0,
+      "observed_summary": {
+        "sold_units": 1339468,
+        "wasted_units": 2656,
+        "stockout_days": 4250,
+        "expiry_not_tracked_rows": 14000
+      },
+      "decision": "Use inventory_management.csv only, with explicit date/category normalization; the reference is an alternate representation, not additional observations. Raw files remain unchanged.",
+      "limitations": [
+        "Simulation performance is not company performance.",
+        "250 days do not establish annual seasonality.",
+        "Baseline/effective demand are simulator-only evaluation evidence."
+      ]
+    },
+    "retail_fmcg": {
+      "status": "audited",
+      "provenance": "synthetic",
+      "license": "Other; publisher specifies strictly educational use",
+      "source_url": "https://www.kaggle.com/datasets/arannayavadebnath/retail-fmcg-sales-dataset-2024",
+      "manifest_sha256": "eb5089c65cb2ecc2a77d98a50e462affff8bba84d742670de250721afb25cafc",
+      "downloaded_bytes": 20484745,
+      "rows": 100000,
+      "columns": 21,
+      "schema": [
+        {
+          "name": "Invoice_ID",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Invoice_Date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "City",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Store_Format",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Brand",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Channel",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Payment_Mode",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Units",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Cost_Price",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Selling_Price",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Revenue",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Cost",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Margin",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Margin_%",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Stock_On_Hand",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Reorder_Level",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Lead_Time_Days",
+          "type": "BIGINT"
+        },
+        {
+          "name": "Customer_Age",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "Customer_Gender",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "Loyalty_Flag",
+          "type": "BIGINT"
+        }
+      ],
+      "null_counts": {
+        "Invoice_ID": 0,
+        "Invoice_Date": 0,
+        "City": 0,
+        "Store_Format": 0,
+        "Category": 0,
+        "Brand": 0,
+        "Channel": 0,
+        "Payment_Mode": 0,
+        "Units": 0,
+        "Cost_Price": 0,
+        "Selling_Price": 0,
+        "Revenue": 0,
+        "Cost": 0,
+        "Margin": 0,
+        "Margin_%": 0,
+        "Stock_On_Hand": 0,
+        "Reorder_Level": 0,
+        "Lead_Time_Days": 0,
+        "Customer_Age": 40081,
+        "Customer_Gender": 0,
+        "Loyalty_Flag": 0
+      },
+      "scope": "all columns; no model fitting",
+      "coverage": {
+        "first_date": "2024-01-01 00:00:00",
+        "last_date": "2024-12-30 23:57:00",
+        "days": 365,
+        "cities": 8,
+        "unique_invoice_ids": 99938
+      },
+      "checks": {
+        "null_invoice_keys": 0,
+        "nonpositive_units": 0,
+        "negative_prices": 0,
+        "revenue_identity": 0,
+        "cost_identity": 0,
+        "margin_identity": 0,
+        "margin_fraction_identity": 0,
+        "negative_inventory": 0,
+        "nonpositive_lead_time": 0,
+        "duplicate_invoice_ids": 62
+      },
+      "exact_duplicate_rows": 0,
+      "decision": "Educational finance/quality exercise only; do not create a SKU-store panel.",
+      "limitations": [
+        "Publisher specifies educational use.",
+        "No stable product ID or individual store ID.",
+        "Margin_% is audited as a fraction, not assumed to be 0\u2013100."
+      ]
+    },
+    "freshretail": {
+      "status": "audited",
+      "provenance": "real_anonymized_normalized",
+      "license": "CC BY 4.0; attribute Dingdong-Inc",
+      "source_url": "https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K",
+      "manifest_sha256": "41d18d02bb33031a019dbbd59da2891f64bd6d4ffcef4bd22aee5f7600a51979",
+      "downloaded_bytes": 114881286,
+      "splits": {
+        "train": {
+          "rows": 4500000,
+          "columns": 19,
+          "schema": [
+            {
+              "name": "city_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "store_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "management_group_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "first_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "second_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "third_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "product_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "dt",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "sale_amount",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "hours_sale",
+              "type": "DOUBLE[]"
+            },
+            {
+              "name": "stock_hour6_22_cnt",
+              "type": "INTEGER"
+            },
+            {
+              "name": "hours_stock_status",
+              "type": "BIGINT[]"
+            },
+            {
+              "name": "discount",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "holiday_flag",
+              "type": "INTEGER"
+            },
+            {
+              "name": "activity_flag",
+              "type": "INTEGER"
+            },
+            {
+              "name": "precpt",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_temperature",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_humidity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_wind_level",
+              "type": "DOUBLE"
+            }
+          ],
+          "null_counts": {
+            "city_id": 0,
+            "store_id": 0,
+            "management_group_id": 0,
+            "first_category_id": 0,
+            "second_category_id": 0,
+            "third_category_id": 0,
+            "product_id": 0,
+            "dt": 0,
+            "sale_amount": 0,
+            "hours_sale": 0,
+            "stock_hour6_22_cnt": 0,
+            "hours_stock_status": 0,
+            "discount": 0,
+            "holiday_flag": 0,
+            "activity_flag": 0,
+            "precpt": 0,
+            "avg_temperature": 0,
+            "avg_humidity": 0,
+            "avg_wind_level": 0
+          },
+          "scope": "all columns; no model fitting",
+          "coverage": {
+            "first_date": "2024-03-28",
+            "last_date": "2024-06-25",
+            "days": 90,
+            "stores": 898,
+            "products": 865,
+            "series": 50000
+          },
+          "duplicate_daily_keys": 0,
+          "series_coverage": {
+            "min_days": 90,
+            "max_days": 90
+          },
+          "checks": {
+            "invalid_date": 0,
+            "negative_sales": 0,
+            "invalid_daily_sales": 0,
+            "hourly_sales_length": 0,
+            "hourly_status_length": 0,
+            "hourly_sales_null_elements": 0,
+            "hourly_status_null_elements": 0,
+            "invalid_hourly_status": 0,
+            "hourly_daily_sales_identity": 0,
+            "invalid_stockout_hours": 0,
+            "discount_outside_assumed_range": 16073
+          },
+          "observed_summary": {
+            "days_with_any_stockout": 1992006,
+            "zero_sales_days": 200760
+          },
+          "discount_diagnostics": {
+            "minimum": 0.0,
+            "maximum": 1.088,
+            "zero_rows": 16039,
+            "above_one_rows": 34,
+            "nonfinite_rows": 0
+          }
+        },
+        "eval": {
+          "rows": 350000,
+          "columns": 19,
+          "schema": [
+            {
+              "name": "city_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "store_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "management_group_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "first_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "second_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "third_category_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "product_id",
+              "type": "BIGINT"
+            },
+            {
+              "name": "dt",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "sale_amount",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "hours_sale",
+              "type": "DOUBLE[]"
+            },
+            {
+              "name": "stock_hour6_22_cnt",
+              "type": "INTEGER"
+            },
+            {
+              "name": "hours_stock_status",
+              "type": "BIGINT[]"
+            },
+            {
+              "name": "discount",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "holiday_flag",
+              "type": "INTEGER"
+            },
+            {
+              "name": "activity_flag",
+              "type": "INTEGER"
+            },
+            {
+              "name": "precpt",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_temperature",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_humidity",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "avg_wind_level",
+              "type": "DOUBLE"
+            }
+          ],
+          "null_counts": {
+            "store_id": 0,
+            "product_id": 0,
+            "dt": 0
+          },
+          "scope": "keys and schema only; holdout targets not profiled",
+          "coverage": {
+            "first_date": "2024-06-26",
+            "last_date": "2024-07-02",
+            "days": 7,
+            "stores": 898,
+            "products": 865,
+            "series": 50000
+          },
+          "duplicate_daily_keys": 0,
+          "series_coverage": {
+            "min_days": 7,
+            "max_days": 7
+          }
+        }
+      },
+      "overlapping_keys": 0,
+      "decision": "Use train for development; eval audited structurally only.",
+      "limitations": [
+        "Sales are normalized quantities, not currency or physical units.",
+        "90 training days do not establish annual seasonality.",
+        "Stockout status is not an inventory balance.",
+        "Discount zero/above-one semantics unresolved; do not silently clip or impute."
+      ]
+    },
+    "m5": {
+      "status": "not_downloaded",
+      "url": "https://www.kaggle.com/competitions/m5-forecasting-accuracy"
+    }
+  }
+}

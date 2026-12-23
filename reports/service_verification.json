@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-12-23T04:50:30.377386+00:00",
+  "as_of": "2025-09-07",
+  "mode": "historical_replay",
+  "model_run_id": "6d647005dfd9471799cf216c4301c39c",
+  "daily_job_id": "7db048bb-bf90-4ae1-a6da-9115bb81833f",
+  "daily_run_key": "6280266cb946a74a8cee",
+  "job_status": "succeeded",
+  "repeat_request_same_job": true,
+  "verified_snapshot": true,
+  "http_status": {
+    "/health": 200,
+    "/v1/ready": 200,
+    "/docs": 200,
+    "/v1/models/current": 200,
+    "/v1/models/metrics": 200,
+    "/v1/reports/latest": 200,
+    "/v1/scenario": 200,
+    "/v1/departments/operations": 200,
+    "/v1/departments/finance": 200,
+    "/v1/departments/production": 200,
+    "/v1/departments/management": 200,
+    "/v1/departments/monitoring": 200,
+    "/v1/departments/reviews": 200
+  },
+  "history_rows_for_one_series": 56,
+  "forecast_rows_for_one_series": 28,
+  "dashboard_http_status": 200,
+  "mlflow_http_status": 200,
+  "pytest_passed": 36,
+  "browser_views_checked": 7,
+  "browser_javascript_errors": 0,
+  "browser_viewports": {
+    "desktop": [
+      1536,
+      1100
+    ],
+    "mobile": [
+      420,
+      900
+    ]
+  },
+  "repository_ipc_leftovers": 0,
+  "container": {
+    "model_predictions": 28,
+    "prediction_sum": 288.89218646589995,
+    "dashboard_views": 7,
+    "streamlit": "1.69.0",
+    "publication": "6280266cb946a74a8cee",
+    "prediction_parity_with_host": true,
+    "image_id": "sha256:e33a5d25bb31344780f52ee6a0cba2794deb044395525f8b0f348ad882f839d7"
+  }
+}

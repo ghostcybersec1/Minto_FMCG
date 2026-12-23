@@ -1,0 +1,12 @@
+{
+  "as_of": "2025-08-10",
+  "currency": "USD",
+  "provenance": "synthetic",
+  "revenue": 4779326.32,
+  "gross_profit_before_waste": 1153918.27,
+  "waste_cost": 12646.76,
+  "closing_inventory_value": 22980.02,
+  "stockout_store_product_day_rate": 0.04277027027027027,
+  "observed_period_inventory_turns": 139.2831345576998,
+  "mlflow_run_id": "fdd7ca8bc0c245819b75266923d63f39"
+}

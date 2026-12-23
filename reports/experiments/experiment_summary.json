@@ -1,0 +1,203 @@
+{
+  "run_id": "6d647005dfd9471799cf216c4301c39c",
+  "selection": {
+    "champion_family": "lightgbm",
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.027015940789917713,
+      "colsample_bytree": 0.8324164450094639,
+      "reg_lambda": 1.770789973812919,
+      "num_leaves": 15,
+      "min_child_samples": 115,
+      "objective": "regression_l1"
+    },
+    "best_baseline": "croston_sba",
+    "ml_candidate": "lightgbm",
+    "relative_cv_improvement": 0.026010590805431222,
+    "fold_regressions": [
+      -0.030652742076590966,
+      -0.02140145670949667
+    ],
+    "ml_gate_passed": true,
+    "selected_without_holdout": true
+  },
+  "final_metrics": [
+    {
+      "family": "lightgbm",
+      "mae": 4.032320622034956,
+      "rmse": 5.592751238129157,
+      "wape": 0.31015720738130287,
+      "bias": -0.02356394693495311,
+      "fit_predict_seconds": 4.4283239339711145,
+      "selected_pre_holdout": true
+    },
+    {
+      "family": "xgboost",
+      "mae": 4.068173663275583,
+      "rmse": 5.598193036690386,
+      "wape": 0.31291494422557875,
+      "bias": 0.021818037987999778,
+      "fit_predict_seconds": 2.547761263034772,
+      "selected_pre_holdout": false
+    },
+    {
+      "family": "croston_sba",
+      "mae": 4.136748331330943,
+      "rmse": 5.742186121096656,
+      "wape": 0.31818955642405444,
+      "bias": -0.01757366589170683,
+      "fit_predict_seconds": 0.020141527988016605,
+      "selected_pre_holdout": false
+    },
+    {
+      "family": "mean_28",
+      "mae": 4.1569260204081635,
+      "rmse": 5.721299545985856,
+      "wape": 0.3197415797580621,
+      "bias": 0.017244694732504635,
+      "fit_predict_seconds": 0.02044554299209267,
+      "selected_pre_holdout": false
+    },
+    {
+      "family": "seasonal_naive",
+      "mae": 5.569107142857143,
+      "rmse": 7.74306141006256,
+      "wape": 0.42836343657715814,
+      "bias": 0.023198956115651398,
+      "fit_predict_seconds": 0.012176616990473121,
+      "selected_pre_holdout": false
+    }
+  ],
+  "interval_metrics": {
+    "coverage_80": 0.8048214285714286,
+    "mean_interval_width": 12.376439140681434,
+    "raw_quantile_crossing_rows": 0,
+    "quantile_coverage_80": 0.8036607142857143,
+    "macro_seasonal_rmsse": 0.720472626199205,
+    "zero_or_missing_scale_series": 0
+  },
+  "paired_wape_difference_bootstrap_95": [
+    -0.010335926156285867,
+    -0.0055528460531399804
+  ],
+  "simulator_effective_demand_diagnostic": {
+    "mae": 4.080845374190562,
+    "rmse": 5.6800802504512475,
+    "wape": 0.3087206054180691,
+    "bias": -0.039643536644861956
+  },
+  "holdout_access_count": 4,
+  "trials_per_family": 8,
+  "tuning_origins": [
+    "2025-05-18",
+    "2025-06-15"
+  ],
+  "calibration_origin": "2025-07-13",
+  "features": [
+    "Store_ID",
+    "Product_ID",
+    "Category",
+    "horizon",
+    "target_weekday",
+    "target_weekend",
+    "doy_sin",
+    "doy_cos",
+    "mean_7",
+    "mean_14",
+    "mean_28",
+    "sd_28",
+    "median_28",
+    "max_28",
+    "zero_rate_28",
+    "stockout_rate_28",
+    "promotion_rate_28",
+    "last_sales",
+    "last_closing_stock",
+    "mean_receipts_28",
+    "sales_trend_7_28",
+    "seasonal_naive",
+    "croston_sba",
+    "Base_Price_USD",
+    "Cost_Price_USD",
+    "Is_Perishable",
+    "Expiry_Applicable"
+  ],
+  "model": {
+    "files": [
+      {
+        "path": "MLmodel",
+        "sha256": "39beeb2236f985e4309a91b097a56b99ae156194d6e7ec27a2da73ddc3fd0cee"
+      },
+      {
+        "path": "conda.yaml",
+        "sha256": "02f53c380b9283033aa09923de95e5fa7c7ef385520c9a1eb6c05b4ff97ff60f"
+      },
+      {
+        "path": "model.pkl",
+        "sha256": "e25e6da57b8003b41306839f1681c82ac7b295328664e6e9deb153fdb3d01c1d"
+      },
+      {
+        "path": "python_env.yaml",
+        "sha256": "8bf841be587fcfaca1bce211c741ed75887951c4d6228b782327caabffdeb51c"
+      },
+      {
+        "path": "requirements.txt",
+        "sha256": "fe45611e919e144fa4d7cfbd3e55df719ea2cfbca3fc14e65a312acc37814003"
+      }
+    ],
+    "run_id": "6d647005dfd9471799cf216c4301c39c",
+    "model_uri": "models:/m-def7af83ce5244d5a10177ae0db6eb4d",
+    "registry_name": "minto-supermarket-observed-sales",
+    "registry_version": 3,
+    "registry_alias": "research_champion",
+    "family": "lightgbm",
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.027015940789917713,
+      "colsample_bytree": 0.8324164450094639,
+      "reg_lambda": 1.770789973812919,
+      "num_leaves": 15,
+      "min_child_samples": 115,
+      "objective": "regression_l1"
+    },
+    "features": [
+      "Store_ID",
+      "Product_ID",
+      "Category",
+      "horizon",
+      "target_weekday",
+      "target_weekend",
+      "doy_sin",
+      "doy_cos",
+      "mean_7",
+      "mean_14",
+      "mean_28",
+      "sd_28",
+      "median_28",
+      "max_28",
+      "zero_rate_28",
+      "stockout_rate_28",
+      "promotion_rate_28",
+      "last_sales",
+      "last_closing_stock",
+      "mean_receipts_28",
+      "sales_trend_7_28",
+      "seasonal_naive",
+      "croston_sba",
+      "Base_Price_USD",
+      "Cost_Price_USD",
+      "Is_Perishable",
+      "Expiry_Applicable"
+    ],
+    "calibration": {
+      "1_7": 6.199513557509858,
+      "8_14": 6.372734777180394,
+      "15_28": 6.560035170852396
+    },
+    "trained_through": "2025-08-10",
+    "target": "observed_sales",
+    "source": "supermarket/v4",
+    "scope": "research_shadow_only",
+    "model_path": "artifacts/models/6d647005dfd9471799cf216c4301c39c/model"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "champion_family": "lightgbm",
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.027015940789917713,
+    "colsample_bytree": 0.8324164450094639,
+    "reg_lambda": 1.770789973812919,
+    "num_leaves": 15,
+    "min_child_samples": 115,
+    "objective": "regression_l1"
+  },
+  "best_baseline": "croston_sba",
+  "ml_candidate": "lightgbm",
+  "relative_cv_improvement": 0.026010590805431222,
+  "fold_regressions": [
+    -0.030652742076590966,
+    -0.02140145670949667
+  ],
+  "ml_gate_passed": true,
+  "selected_without_holdout": true
+}

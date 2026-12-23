@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "mode": "illustrative_simulation_not_company_execution",
+  "currency": "USD",
+  "review_period_days": 1,
+  "case_pack_units": 6,
+  "minimum_order_units": 6,
+  "assumed_open_inbound_units": 0,
+  "assumed_committed_units": 0,
+  "supplier_lead_days_min": 1,
+  "supplier_lead_days_max": 4,
+  "calibration_quantile": 0.9,
+  "annual_holding_cost_rate": 0.18,
+  "fixed_order_cost_usd": 2.0,
+  "replay_days": 21,
+  "random_seed": 42,
+  "initial_lots_assumed_fresh": true,
+  "replay_demand": "Baseline_Demand_Units treated as an exogenous full-price scenario; no markdown price response",
+  "production": {
+    "one_line_per_category": true,
+    "minutes_available_per_line": 120,
+    "minutes_per_case": 2.0,
+    "setup_minutes_per_product": 10.0,
+    "setup_cost_usd": 5.0,
+    "material_spend_budget_usd": 5000.0,
+    "finished_goods_available_units": 0,
+    "objective": "maximize full-price gross contribution less setup cost within case, line-time and spend limits"
+  },
+  "missing_company_inputs": [
+    "Linked open purchase orders, receipts and commitments",
+    "Actual pack sizes, minimum orders and supplier service distributions",
+    "Closing lot quantities and remaining shelf lives",
+    "Production BOM, material stock, yields, actual line rates, shifts and sequence-dependent changeovers",
+    "Tax, cash collection, overheads and general-ledger postings"
+  ]
+}

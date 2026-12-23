@@ -1,0 +1,69 @@
+{
+  "mlflow_run_id": "ae34171d2d224ee98eb6dc7aef5dfbb1",
+  "model_run_id": "6d647005dfd9471799cf216c4301c39c",
+  "as_of": "2025-08-10",
+  "scope": "simulation_only",
+  "decision_rows": 400,
+  "priorities": {
+    "urgent_review": 237,
+    "replenishment_review": 160,
+    "monitor": 3
+  },
+  "policy_results": [
+    {
+      "policy": "baseline_fixed_buffer",
+      "demand_units": 107517,
+      "sold_units": 100334,
+      "lost_units": 7183,
+      "wasted_units": 5500,
+      "holding_cost": 372.4588109589041,
+      "waste_cost": 28246.86,
+      "order_cost": 14702.0,
+      "lost_margin_opportunity": 9424.57,
+      "purchase_outlay": 377186.27999999997,
+      "fill_rate": 0.9331919603411554,
+      "modeled_total_cost": 52745.88881095891,
+      "ending_inventory_value": 35771.07
+    },
+    {
+      "policy": "ml_calibrated",
+      "demand_units": 107517,
+      "sold_units": 96535,
+      "lost_units": 10982,
+      "wasted_units": 2356,
+      "holding_cost": 291.94561972602736,
+      "waste_cost": 13580.07,
+      "order_cost": 14474.0,
+      "lost_margin_opportunity": 14150.45,
+      "purchase_outlay": 335616.54,
+      "fill_rate": 0.8978580131514086,
+      "modeled_total_cost": 42496.465619726034,
+      "ending_inventory_value": 29415.86
+    },
+    {
+      "policy": "ml_fixed_buffer",
+      "demand_units": 107517,
+      "sold_units": 100243,
+      "lost_units": 7274,
+      "wasted_units": 5164,
+      "holding_cost": 370.568618630137,
+      "waste_cost": 27010.64,
+      "order_cost": 14738.0,
+      "lost_margin_opportunity": 9577.460000000001,
+      "purchase_outlay": 371740.56,
+      "fill_rate": 0.9323455825590372,
+      "modeled_total_cost": 51696.66861863013,
+      "ending_inventory_value": 37851.55
+    }
+  ],
+  "production_solver": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "success": true,
+    "mip_gap": 0.0007515895102481108,
+    "objective_value": 2953.74,
+    "verified_feasible": true,
+    "scenario_only": true
+  },
+  "production_required_units": 13974,
+  "production_planned_units": 1938
+}

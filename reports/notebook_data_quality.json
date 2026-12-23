@@ -1,0 +1,76 @@
+{
+  "source_manifests": [
+    {
+      "source": "supermarket",
+      "status": "verified",
+      "version": "v4",
+      "manifest_sha256": "7fe713381717862c61b34980c59f05e17d143538b5073da484a3b96a76300e93",
+      "origin": "synthetic",
+      "license": "CC0 1.0 (publisher metadata and description)"
+    },
+    {
+      "source": "retail_fmcg",
+      "status": "verified",
+      "version": "v1",
+      "manifest_sha256": "eb5089c65cb2ecc2a77d98a50e462affff8bba84d742670de250721afb25cafc",
+      "origin": "synthetic",
+      "license": "Other; publisher specifies strictly educational use"
+    },
+    {
+      "source": "freshretail",
+      "status": "verified",
+      "version": "c374e85975c82816c495acfa904cc55ab14a47d3",
+      "manifest_sha256": "41d18d02bb33031a019dbbd59da2891f64bd6d4ffcef4bd22aee5f7600a51979",
+      "origin": "real_anonymized_normalized",
+      "license": "CC BY 4.0; attribute Dingdong-Inc"
+    },
+    {
+      "source": "m5",
+      "status": "unavailable",
+      "version": "vcompetition"
+    }
+  ],
+  "operations_checks": {
+    "closing_balance_errors": 0,
+    "opening_continuity_errors": 0,
+    "sales_availability_errors": 0,
+    "sales_simulation_errors": 0,
+    "stockout_flag_errors": 0,
+    "revenue_errors": 0,
+    "waste_value_errors": 0,
+    "missing_tracked_expiry": 0
+  },
+  "normalization": {
+    "slash_dates": 200,
+    "raw_categories": 26,
+    "normalized_categories": 13,
+    "alternate_csv_equivalent": true,
+    "intentional_untracked_expiry_rows": 14000
+  },
+  "retail_findings": {
+    "rows": 100000,
+    "repeated_invoice_excess": 62,
+    "exact_duplicate_records": 0,
+    "missing_customer_age": 40081
+  },
+  "freshretail_structural": [
+    {
+      "rows": 4500000,
+      "first_date": "2024-03-28",
+      "last_date": "2024-06-25",
+      "series": 50000,
+      "duplicate_keys": 0,
+      "split": "train"
+    },
+    {
+      "rows": 350000,
+      "first_date": "2024-06-26",
+      "last_date": "2024-07-02",
+      "series": 50000,
+      "duplicate_keys": 0,
+      "split": "eval"
+    }
+  ],
+  "notebook": "01_data_audit.ipynb",
+  "raw_changed": false
+}

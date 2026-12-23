@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "pre_model_protocol; no training or tuning performed",
+  "created_on": "2026-12-22",
+  "audit_exposure": "Structural and accounting checks cover all synthetic rows; FreshRetailNet eval inspected for keys/schema/dates only. No model performance has been examined.",
+  "forecast_cutoff": "End of origin business date; public data lack historical ingestion timestamps, so availability-at-cutoff is an explicit benchmark assumption.",
+  "sources": {
+    "supermarket": {
+      "version": 4,
+      "file": "inventory_management.csv",
+      "grain": ["Store_ID", "Product_ID", "Date"],
+      "horizons_days": [7, 14, 28],
+      "development_origins": ["2025-05-18", "2025-06-15", "2025-07-13"],
+      "final_origin": "2025-08-10",
+      "holdout_start": "2025-08-11",
+      "holdout_end": "2025-09-07",
+      "notes": "Origin-specific fitting only. Baseline_Demand_Units and Effective_Demand_Units are simulation-only targets/oracle diagnostics, never operational predictors. The production forecast target must be declared before training."
+    },
+    "freshretail": {
+      "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+      "grain": ["store_id", "product_id", "dt"],
+      "horizons_days": [7],
+      "development_origins": ["2024-06-04", "2024-06-11", "2024-06-18"],
+      "final_origin": "2024-06-25",
+      "holdout_start": "2024-06-26",
+      "holdout_end": "2024-07-02",
+      "notes": "Final evaluation is the publisher eval split. Imputed latent demand is an estimate, not observed ground truth. No target-day actual weather, stock status or post-event discounts as advance predictors."
+    },
+    "m5": {
+      "status": "pending_authorized_source_download_and_structural_review",
+      "notes": "Reserve final 28 observed days before modeling; exact origins remain unset until the official files are available."
+    },
+    "retail_fmcg": {
+      "status": "excluded_from_sku_location_forecasting",
+      "notes": "No stable SKU/store keys and educational-use restriction."
+    }
+  }
+}

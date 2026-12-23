@@ -1,0 +1,79 @@
+{
+  "first_day": {
+    "status": "published",
+    "path": "/home/gh0stc3/Kaggle-project/Minto_FMCG/artifacts/daily/2025-09-06/6696f7f40d4e7564403d",
+    "run_key": "6696f7f40d4e7564403d",
+    "mlflow_run_id": "611079b4c2bc4af2bd3ea7083b95227b"
+  },
+  "latest_day": {
+    "status": "published",
+    "path": "/home/gh0stc3/Kaggle-project/Minto_FMCG/artifacts/daily/2025-09-07/5affe8f79d9bf94bd389",
+    "run_key": "5affe8f79d9bf94bd389",
+    "mlflow_run_id": "2ea357a38811491aa252d8123fd14ea0"
+  },
+  "idempotent_repeat": {
+    "status": "verified_existing",
+    "path": "/home/gh0stc3/Kaggle-project/Minto_FMCG/artifacts/daily/2025-09-07/5affe8f79d9bf94bd389",
+    "run_key": "5affe8f79d9bf94bd389",
+    "mlflow_run_id": "2ea357a38811491aa252d8123fd14ea0"
+  },
+  "management": {
+    "as_of": "2025-09-07",
+    "mode": "historical_replay",
+    "active_product_locations": 400,
+    "forecast_rows": 11200,
+    "predicted_sold_units_7d": 35113.83104788956,
+    "inventory_value_usd": 21283.350000000002,
+    "proposed_purchase_outlay_usd": 39840.24,
+    "urgent_reviews": 242,
+    "production_unmet_units_scenario": 11898,
+    "model_family": "lightgbm",
+    "model_run_id": "6d647005dfd9471799cf216c4301c39c",
+    "execution_enabled": false
+  },
+  "monitoring": {
+    "mode": "historical_replay",
+    "as_of": "2025-09-07",
+    "model_age_days": 28,
+    "wall_clock_data_age_days": 472,
+    "feature_drift": {
+      "mean_7": {
+        "psi": 0.012810038748554202,
+        "outside_training_range_rate": 0.0
+      },
+      "mean_28": {
+        "psi": 0.010092003638222274,
+        "outside_training_range_rate": 0.0
+      },
+      "sd_28": {
+        "psi": 0.018414402372494157,
+        "outside_training_range_rate": 0.0025
+      },
+      "zero_rate_28": {
+        "psi": 1.2286612116587253e-05,
+        "outside_training_range_rate": 0.0
+      },
+      "stockout_rate_28": {
+        "psi": 0.007961839597328086,
+        "outside_training_range_rate": 0.0
+      },
+      "last_closing_stock": {
+        "psi": 0.08175494430308103,
+        "outside_training_range_rate": 0.0
+      }
+    },
+    "drift_review_features": [],
+    "model_retraining_review_due": true,
+    "data_balance_checks_passed": true,
+    "previous_forecast_performance": {
+      "status": "scored",
+      "previous_run": "6696f7f40d4e7564403d",
+      "observed_rows": 400,
+      "mae": 4.29471858426763,
+      "wape": 0.2991792813840216,
+      "bias": -0.01856914140069582,
+      "coverage_80": 0.77
+    }
+  },
+  "notebook_first": true
+}

@@ -1,0 +1,38 @@
+# Source register and discovery decisions
+
+Reviewed and downloaded on 2026-12-22. Exact machine-readable versions and URLs are in [the catalog](../configs/sources.json); local raw manifests record file hashes, bytes and acquisition time. [The generated audit](../reports/data_audit.md) is the evidence for row-level findings below. Public data are separate benchmark domains with no cross-source SKU/store mapping.
+
+| Source | Verified local coverage | Role and limits | Access / publisher terms |
+|---|---|---|---|
+| [Supermarket Inventory & Demand](https://www.kaggle.com/datasets/sarahbrookly/supermarket-inventory-and-demand-synthetic), v4 | 100,000 daily rows; 400 store-product series; 4 stores, 100 products, 13 normalized categories; 2025-01-01–2025-09-07 | Primary operational simulation: sales, receipts, inventory, waste, order quantities, 1–4-day lead-time field. No real company validation, capacity, payments or full-year seasonal evidence. | Downloaded; publisher's included `LICENSE_DATA.md` and API metadata identify CSVs as CC0. |
+| [Retail FMCG Sales Dataset](https://www.kaggle.com/datasets/arannayavadebnath/retail-fmcg-sales-dataset-2024), v1 | 100,000 synthetic transaction rows; 8 cities; 2024-01-01–2024-12-30; 21 columns | Educational financial/quality exercise. Brand/category and store format do not identify a SKU or individual outlet. Stock-on-hand fields do not form a stock ledger. | Downloaded; “Other” license and publisher's explicit educational-use statement. Excluded from commercial-product data/model promotion. |
+| [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), revision `c374e85975c82816c495acfa904cc55ab14a47d3` | 4,500,000 train rows over 90 days plus 350,000 eval rows over 7 days; 50,000 series, 898 stores, 865 products | Real, anonymized normalized sales and hourly stockout annotations. Daily rows contain 24-hour arrays. No physical-unit conversion, inventory balances, money or production capacity. | Downloaded in full; publisher Parquet hashes verified; CC BY 4.0, attribution to Dingdong-Inc. |
+| [M5 Forecasting – Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy) | Not downloaded; official CLI returned HTTP 403 | Proposed long-history demand/seasonality and hierarchical benchmark. No supplier lead-time or inventory data; do not borrow those from unrelated SKUs. | Access unresolved. Review/join the competition and its [rules](https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules) with the Kaggle account. Commercial reuse terms are not established by this audit. |
+
+The versioned Kaggle metadata snapshots are local under `data/metadata/`. Kaggle public pages render poorly in text browsers; the publisher's dataset API descriptions were read directly and checked against the actual files. For repeatability, pin the version rather than repeatedly fetching “latest.”
+
+## Findings that change how we use the data
+
+**Supermarket:** the two CSVs are alternate representations. There are 200 slash-formatted dates and 200 category-case changes compared with the reference. Raw strings suggest 382 dates and 26 categories; explicit date parsing and case normalization recover 250 days and 13 categories. Sorting the raw strings creates 372 apparent opening-balance inconsistencies; all disappear under chronological normalization. Both files are identical as multisets after normalization. Never concatenate them.
+
+All 100,000 normalized daily observations pass the implemented balance, continuity, sales/available-stock, stockout, revenue and waste-cost checks. There are 14,000 intentional null shelf-life/expiry records for products without tracked expiry. Observed totals are 1,339,468 sold units, 2,656 wasted units and 4,250 stockout-flagged store-product days. These are simulated observations, not a claim about achievable business results. The audit normalizes in memory; it does not alter the raw files or yet publish canonical tables.
+
+**Retail FMCG:** 62 invoice IDs each occur twice, with different full-row payloads; there are zero exact duplicate rows. Do not delete rows on invoice ID alone. Customer age is missing on 40,081 rows. The arithmetic checks for revenue, cost and margin pass; the `Margin_%` column behaves as a fraction, not percentage points. Dates end on December 30, so the actual coverage does not span the entire leap year. These observations weaken its suitability for SKU replenishment, even though it has inventory-named fields.
+
+**FreshRetailNet:** the measured product count is 865, matching the current [publisher card](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/blob/main/README.md); the original [paper abstract](https://arxiv.org/abs/2505.16319) reports 863. Prefer the pinned file audit for this version. All 50,000 series have 90 train days and 7 eval days, with no repeated daily keys or cross-split overlap. Training hourly arrays have length 24 and their sales sums reconcile to daily sales within the stated tolerance.
+
+There are 1,992,006 training days with at least one recorded stockout during the publisher's business-hour window (44.27% of training rows). This is a **day-level any-stockout rate**, not the percentage of hours out of stock. Discount values include 16,039 zeros and 34 values above one, with maximum 1.088. Their semantics remain unresolved; preserve original values and decide their treatment before using them as features. Evaluation targets were not profiled or scored.
+
+## Source selection and open work
+
+Start the operational notebook sequence with the normalized supermarket simulation. Use FreshRetailNet as a separate real-data test of censored-demand methods. Resolve M5 access before claiming long-history or annual-seasonality validation. The [evaluation protocol](../configs/evaluation_plan.json) fixes available-source origins and final windows before modeling.
+
+The additional marketing/profit and UK price datasets in the initial discussion have not been downloaded: they do not fill the immediate stock-flow/production gaps, and their source/schema/terms have not been qualified here. The supplied blueprint's business uplift percentages and claims of particular model families being superior are not adopted as project results or acceptance thresholds.
+
+For a Kenyan company pilot, obtain governed product/location masters, POS lines, WMS movements and batch balances, linked purchase/receipt histories, sales orders, costs/returns, promotions known in advance, and production resources/BOMs. These are integration requirements, not fields that can responsibly be inferred from Kaggle data. Kenya-specific calendar, price and weather inputs should be qualified when the pilot's geography and forecast cutoff are known.
+
+## Attribution and access references
+
+FreshRetailNet attribution: Dingdong-Inc; Yangyang Wang, Jiawei Gu, Li Long, Xin Li, Li Shen, Zhouyu Fu, Xiangjun Zhou and Xu Jiang, *FreshRetailNet-50K: A Stockout-Annotated Censored Demand Dataset for Latent Demand Recovery and Forecasting in Fresh Retail* (2025), [technical report](https://arxiv.org/abs/2505.16319), [dataset and license statement](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/blob/main/README.md). Raw downloads remain unmodified; the generated reports summarize them.
+
+Acquisition uses the official [Kaggle dataset commands](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md) and [competition commands](https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md). Credentials stay in the existing user configuration outside this repository. No tokens or signed download URLs are written into reports.

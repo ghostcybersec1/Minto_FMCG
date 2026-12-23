@@ -1,0 +1,13 @@
+{
+  "model_run_id": "6d647005dfd9471799cf216c4301c39c",
+  "calibration_origin": "2025-07-13",
+  "target": "observed_sales",
+  "quantile": 0.9,
+  "buffer_ratios": {
+    "2": 0.4371232581951211,
+    "3": 0.4303474342071977,
+    "4": 0.3639392792337716,
+    "5": 0.34602678466983433
+  },
+  "scope": "empirical_scenario_not_service_guarantee"
+}

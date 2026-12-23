@@ -1,0 +1,10 @@
+{
+  "family": "lightgbm",
+  "candidate": "lightgbm_trial_07",
+  "origin": "2025-06-15",
+  "mae": 4.136001274280688,
+  "rmse": 5.797747217277491,
+  "wape": 0.3120353930278112,
+  "bias": -0.02358279748364498,
+  "fit_predict_seconds": 2.3261578899691813
+}

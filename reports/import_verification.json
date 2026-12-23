@@ -1,0 +1,26 @@
+{
+  "browser_upload_mapping_submit_completed": true,
+  "rows": 2,
+  "observed_sold_units": 9,
+  "javascript_errors": [],
+  "isolated_temporary_workspace": true,
+  "verified_at": "2026-12-23T18:35:03.794526+00:00",
+  "pytest_passed": 51,
+  "notebook_06_executed": true,
+  "existing_history_rows": 100000,
+  "bootstrap_import_id": "36c7202c-84a4-4df1-9adc-bbcc68a93d1a",
+  "history_version": "9025f0fe980d358caf850144",
+  "automatic_publication": {
+    "status": "published",
+    "as_of": "2025-09-07",
+    "path": "/home/gh0stc3/Kaggle-project/Minto_FMCG/artifacts/daily/2025-09-07/96bd9341e573cd4228cf",
+    "run_key": "96bd9341e573cd4228cf",
+    "mlflow_run_id": "0dfd25f83fec4772956e335925866d6b"
+  },
+  "forecasts_unchanged_after_alignment": 11200,
+  "point_and_interval_parity_tolerance": 1e-12,
+  "container_image": "sha256:013857e40387123694399168da6d48bdd79bfa3425ffc83137eb9301941f3e13",
+  "container_dashboard_views": 8,
+  "compose_configuration_validated": true,
+  "ipc_leftovers": 0
+}

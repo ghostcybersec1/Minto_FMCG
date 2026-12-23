@@ -1,0 +1,39 @@
+services:
+  dashboard:
+    image: minto-fmcg:local
+    working_dir: ${PWD}
+    environment:
+      PYTHONPATH: ${PWD}/src
+      MINTO_API_URL: http://api:8010
+      MINTO_API_KEY: ${MINTO_API_KEY:?Set MINTO_API_KEY for the container API}
+      MINTO_MLFLOW_URL: http://127.0.0.1:5055
+    volumes:
+      - ${PWD}:${PWD}:ro
+    ports:
+      - "127.0.0.1:8510:8510"
+    command: ["streamlit", "run", "src/minto_fmcg/app/dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8510", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    depends_on:
+      - api
+  api:
+    build: .
+    image: minto-fmcg:local
+    working_dir: ${PWD}
+    environment:
+      MINTO_ROOT: ${PWD}
+      PYTHONPATH: ${PWD}/src
+      MINTO_API_KEY: ${MINTO_API_KEY:?Set MINTO_API_KEY for the container API}
+    volumes:
+      - ${PWD}:${PWD}
+    ports:
+      - "127.0.0.1:8010:8010"
+    command: ["uvicorn", "minto_fmcg.app.main:app", "--host", "0.0.0.0", "--port", "8010", "--workers", "1"]
+  mlflow:
+    image: minto-fmcg:local
+    working_dir: ${PWD}
+    environment:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    volumes:
+      - ${PWD}:${PWD}
+    ports:
+      - "127.0.0.1:5055:5055"
+    command: ["mlflow", "ui", "--backend-store-uri", "sqlite:///${PWD}/mlruns/mlflow.db", "--host", "0.0.0.0", "--port", "5055"]
